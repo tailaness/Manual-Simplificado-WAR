@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>WAR — Manual do Jogador</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0a08;
+    --bg2: #141008;
+    --card: #1a1208;
+    --card2: #1f1710;
+    --border: #5c3a1e;
+    --border2: #8b5e2a;
+    --gold: #c9952a;
+    --gold2: #e8b84b;
+    --gold3: #f5d07a;
+    --red: #b32020;
+    --red2: #d43030;
+    --green: #2a7a3a;
+    --green2: #3da050;
+    --blue: #1a4a8a;
+    --blue2: #2a6abf;
+    --text: #e8dcc8;
+    --text2: #b09070;
+    --text3: #7a5a3a;
+    --shadow: 0 4px 32px rgba(0,0,0,0.7);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Text', serif;
+    font-size: 17px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(100,50,10,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(80,20,10,0.12) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235c3a1e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ─── HEADER ─── */
+  .hero {
+    position: relative;
+    padding: 40px 20px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(180,100,20,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-map {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 600px;
+    opacity: 0.04;
+    pointer-events: none;
+    font-size: 100px;
+    line-height: 1;
+    letter-spacing: -5px;
+    color: var(--gold);
+  }
+  .crown {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 6px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}
+  }
+  .hero-tag {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(52px, 20vw, 90px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #b8842a 0%, #e8b84b 40%, #f5d07a 55%, #c9952a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    color: var(--text3);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .divider-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto 0;
+    max-width: 280px;
+  }
+  .divider-hero::before,.divider-hero::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background: linear-gradient(to right, transparent, var(--border2));
+  }
+  .divider-hero::after { background: linear-gradient(to left, transparent, var(--border2)); }
+  .divider-icon { color: var(--gold); font-size: 14px; }
+
+  /* ─── TABS NAV ─── */
+  .tabs-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(13,10,8,0.98) 0%, rgba(20,16,8,0.95) 100%);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  }
+  .tabs-scroll {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 8px;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: var(--text3);
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    position: relative;
+  }
+  .tab-btn .tab-icon { font-size: 16px; transition: transform 0.25s; }
+  .tab-btn.active {
+    color: var(--gold2);
+    border-bottom-color: var(--gold);
+  }
+  .tab-btn.active .tab-icon { transform: scale(1.2); }
+  .tab-btn:hover { color: var(--text); }
+
+  /* ─── CONTENT PANELS ─── */
+  .panel { display: none; padding: 20px 16px 60px; }
+  .panel.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(12px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .sec-title {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--gold2);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title span { font-size: 22px; }
+  .sec-sub {
+    color: var(--text2);
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--border), var(--border2), var(--border));
+    margin: 20px 0;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+  .card-red::before { background: linear-gradient(to right, transparent, var(--red2), transparent); }
+  .card-green::before { background: linear-gradient(to right, transparent, var(--green2), transparent); }
+  .card-blue::before { background: linear-gradient(to right, transparent, var(--blue2), transparent); }
+
+  .card-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-red .card-title { color: #e06060; }
+  .card-green .card-title { color: #60c070; }
+  .card-blue .card-title { color: #70a0e0; }
+
+  .card p { color: var(--text2); line-height: 1.6; font-size: 16px; }
+  .card p + p { margin-top: 8px; }
+
+  /* ─── STEP LIST ─── */
+  .step-list { list-style: none; }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(92,58,30,0.3);
+    position: relative;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--border), var(--border2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold2);
+    border: 1px solid var(--gold);
+  }
+  .step-body { flex: 1; }
+  .step-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .step-body p { color: var(--text2); font-size: 15px; line-height: 1.55; }
+
+  /* ─── BADGE TAGS ─── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .badge-yes { background: rgba(42,122,58,0.25); color: #60c070; border: 1px solid rgba(60,160,80,0.3); }
+  .badge-no  { background: rgba(179,32,32,0.25); color: #e06060; border: 1px solid rgba(179,32,32,0.3); }
+  .badge-tip { background: rgba(201,149,42,0.2); color: var(--gold2); border: 1px solid rgba(201,149,42,0.3); }
+
+  /* ─── RULE BLOCKS ─── */
+  .rule-item {
+    background: var(--card2);
+    border-left: 3px solid var(--border2);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .rule-item.yes { border-left-color: var(--green2); }
+  .rule-item.no  { border-left-color: var(--red2); }
+  .rule-item.tip { border-left-color: var(--gold); }
+  .rule-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .rule-item.yes .rule-label { color: #60c070; }
+  .rule-item.no  .rule-label { color: #e06060; }
+  .rule-item.tip .rule-label { color: var(--gold2); }
+  .rule-item p { color: var(--text2); font-size: 15px; line-height: 1.55; }
+
+  /* ─── DICE SECTION ─── */
+  .dice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .dice-table th {
+    background: rgba(92,58,30,0.4);
+    color: var(--gold2);
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 8px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .dice-table td {
+    padding: 8px;
+    border: 1px solid rgba(92,58,30,0.3);
+    color: var(--text2);
+    vertical-align: middle;
+    font-size: 14px;
+  }
+  .dice-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .dice-val { font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold); }
+
+  /* ─── SIMULATION ─── */
+  .sim-phase {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .sim-phase-header {
+    background: linear-gradient(135deg, rgba(92,58,30,0.5), rgba(50,30,10,0.3));
+    padding: 10px 14px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sim-body { padding: 14px; }
+  .sim-body p { color: var(--text2); font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+  .sim-body p:last-child { margin-bottom: 0; }
+
+  .territory-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 3px;
+    margin-bottom: 4px;
+    border: 1px solid rgba(92,58,30,0.2);
+  }
+  .territory-name { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--text); }
+  .territory-count {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gold2);
+    background: rgba(201,149,42,0.1);
+    border: 1px solid rgba(201,149,42,0.3);
+    padding: 2px 10px;
+    border-radius: 2px;
+    min-width: 36px;
+    text-align: center;
+  }
+  .dice-roll {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .die {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #2a2010, #3a3020);
+    border: 2px solid var(--border2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gold2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .die.atk { border-color: var(--red2); background: linear-gradient(135deg, #2a0808, #3a1010); color: #ff8080; }
+  .die.def { border-color: var(--blue2); background: linear-gradient(135deg, #08082a, #10103a); color: #8080ff; }
+  .die.win { border-color: var(--green2); }
+  .die-label { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 1px; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; }
+
+  /* ─── STRATEGY ─── */
+  .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .tip-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .tip-card .tip-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .tip-card .tip-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 4px;
+  }
+  .tip-card p { color: var(--text2); font-size: 13px; line-height: 1.45; }
+
+  /* ─── CONTINENTS TABLE ─── */
+  .cont-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .cont-icon { font-size: 32px; flex-shrink: 0; }
+  .cont-info { flex: 1; }
+  .cont-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold2);
+    margin-bottom: 2px;
+  }
+  .cont-detail { color: var(--text2); font-size: 13px; }
+  .cont-bonus {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(201,149,42,0.2), rgba(180,100,20,0.1));
+    border: 1px solid rgba(201,149,42,0.4);
+    border-radius: 3px;
+    text-align: center;
+    padding: 6px 10px;
+    min-width: 50px;
+  }
+  .cont-bonus-num {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--gold2);
+    display: block;
+    line-height: 1;
+  }
+  .cont-bonus-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-q-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    flex: 1;
+    padding-right: 10px;
+  }
+  .faq-arrow {
+    color: var(--gold);
+    font-size: 16px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    border-top: 0px solid var(--border);
+  }
+  .faq-item.open .faq-a {
+    max-height: 500px;
+    border-top-width: 1px;
+  }
+  .faq-a-inner { padding: 12px 16px 14px; color: var(--text2); font-size: 15px; line-height: 1.6; }
+
+  /* ─── ERRORS ─── */
+  .error-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(179,32,32,0.08);
+    border: 1px solid rgba(179,32,32,0.3);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .error-icon { font-size: 24px; flex-shrink: 0; margin-top: 1px; }
+  .error-body {}
+  .error-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #e06060;
+    margin-bottom: 3px;
+  }
+  .error-body p { color: var(--text2); font-size: 15px; line-height: 1.5; }
+  .correct-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(42,122,58,0.08);
+    border: 1px solid rgba(42,122,58,0.3);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .correct-card .error-title { color: #60c070; }
+
+  /* ─── GOLD RULE ─── */
+  .gold-rule {
+    background: linear-gradient(135deg, rgba(201,149,42,0.12), rgba(180,100,20,0.06));
+    border: 1px solid rgba(201,149,42,0.4);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .gold-rule::before {
+    content: '⚔️';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.05;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .gold-rule-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .gold-rule-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--gold3);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 30px 16px 40px;
+    color: var(--text3);
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+  }
+  .footer span { color: var(--gold); }
+
+  /* ─── RESPONSIVE TWEAKS ─── */
+  @media (max-width: 360px) {
+    .tip-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="crown">👑</div>
+  <div class="hero-tag">Grow · Edição Clássica</div>
+  <div class="hero-title">WAR</div>
+  <div class="hero-sub">Manual do Jogador</div>
+  <div class="divider-hero">
+    <div class="divider-icon">⚔</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div style="display:flex; align-items:center; justify-content:flex-end; padding: 3px 10px 0; gap:4px;">
+    <span style="font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:1.5px; color:var(--text3); text-transform:uppercase; opacity:0.7;">deslize</span>
+    <span style="color:var(--gold); font-size:11px; animation: slideHint 1.5s ease-in-out infinite;">›››</span>
+  </div>
+  <style>
+    @keyframes slideHint {
+      0%,100%{opacity:0.3; transform:translateX(0)} 50%{opacity:1; transform:translateX(5px)}
+    }
+  </style>
+  <div class="tabs-scroll" id="tabsScroll">
+    <button class="tab-btn active" onclick="showPanel('intro',this)">
+      <span class="tab-icon">🗺️</span>Início
+    </button>
+    <button class="tab-btn" onclick="showPanel('turno',this)">
+      <span class="tab-icon">🔄</span>Turno
+    </button>
+    <button class="tab-btn" onclick="showPanel('dados',this)">
+      <span class="tab-icon">🎲</span>Dados
+    </button>
+    <button class="tab-btn" onclick="showPanel('sim',this)">
+      <span class="tab-icon">⚔️</span>Simulação
+    </button>
+    <button class="tab-btn" onclick="showPanel('continentes',this)">
+      <span class="tab-icon">🌍</span>Continentes
+    </button>
+    <button class="tab-btn" onclick="showPanel('estrategia',this)">
+      <span class="tab-icon">🧠</span>Estratégia
+    </button>
+    <button class="tab-btn" onclick="showPanel('erros',this)">
+      <span class="tab-icon">⚠️</span>Erros
+    </button>
+    <button class="tab-btn" onclick="showPanel('faq',this)">
+      <span class="tab-icon">❓</span>Dúvidas
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<div class="panel active" id="panel-intro">
+  <div class="sec-title"><span>🗺️</span> O que é o WAR?</div>
+  <div class="sec-sub">Um jogo de conquista, estratégia e objetivos secretos</div>
+
+  <div class="card">
+    <div class="card-title">🎯 Objetivo Central</div>
+    <p>Ao contrário do que muitos pensam, o WAR <strong style="color:var(--gold)">não é sobre eliminar todos os jogadores</strong>. Cada jogador possui um <strong style="color:var(--gold)">objetivo secreto</strong> — e vence quem cumprir o seu primeiro.</p>
+  </div>
+
+  <div class="card card-green">
+    <div class="card-title">✔ O que você faz no seu turno?</div>
+    <ul style="list-style:none; color: var(--text2); font-size:16px; line-height:2;">
+      <li>🟢 Recebe exércitos de reforço</li>
+      <li>🔴 Ataca territórios inimigos (se quiser)</li>
+      <li>🔵 Move tropas uma única vez</li>
+      <li>⏩ Passa a vez</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase;">Exemplos de objetivos secretos</div>
+
+  <div class="card">
+    <div class="card-title">🗺️ Tipo: Conquista de territórios</div>
+    <p>Conquistar 18 territórios no mapa, com pelo menos 2 exércitos em cada um.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">🌍 Tipo: Dominar continentes</div>
+    <p>Conquistar dois continentes específicos, como América do Sul + Europa.</p>
+  </div>
+  <div class="card card-red">
+    <div class="card-title">💀 Tipo: Eliminar um jogador</div>
+    <p>Eliminar um jogador específico do jogo. Se esse jogador já foi eliminado por outro, você precisa conquistar 24 territórios para ganhar.</p>
+  </div>
+
+  <div class="gold-rule">
+    <div class="gold-rule-title">Regra de Ouro</div>
+    <div class="gold-rule-text">"War é jogo de timing, paciência e leitura da mesa — não de força bruta."</div>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-title">📦 O que vem na caixa?</div>
+    <p>Tabuleiro com mapa-múndi dividido em 42 territórios e 6 continentes, exércitos coloridos para cada jogador, dados (3 vermelhos e 2 brancos), cartas de territórios e objetivos.</p>
+  </div>
+</div>
+
+<!-- ══════════════ TURNO ══════════════ -->
+<div class="panel" id="panel-turno">
+  <div class="sec-title"><span>🔄</span> Como funciona um turno</div>
+  <div class="sec-sub">Todo turno segue exatamente esta ordem — sem exceção</div>
+
+  <ul class="step-list">
+    <li class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-label">🟢 Receber Reforços</div>
+        <p>Você recebe exércitos com base na quantidade de territórios que controla (mínimo garantido de 3). Recebe bônus extras se dominar um continente inteiro. Distribua onde quiser nos seus territórios.</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-label">🎴 Usar Cartas (opcional)</div>
+        <p>Se estiver jogando com cartas e tiver 3 ou mais, pode trocar um conjunto para ganhar exércitos extras. Obrigatório se tiver 5 ou mais cartas. Cartas só podem ser trocadas no seu turno.</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-label">🔴 Atacar (opcional)</div>
+        <p>Você pode atacar zero, uma ou quantas vezes quiser. Para atacar, o território precisa ter pelo menos 2 exércitos — você sempre deixa 1 para trás. Pode atacar de territórios diferentes no mesmo turno.</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-label">🔵 Mover Tropas (uma vez)</div>
+        <p>Ao final do turno, você pode fazer UMA movimentação — mover qualquer quantidade de exércitos entre territórios seus conectados. Deve deixar pelo menos 1 no território de origem.</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-label">⏩ Passar a vez</div>
+        <p>Seu turno encerrou. O próximo jogador começa.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Regras importantes do turno</div>
+
+  <div class="rule-item yes">
+    <div class="rule-label">✔ Correto</div>
+    <p>Você recebe reforços <strong style="color:var(--text)">apenas no início do SEU turno</strong>, não no início de uma "rodada".</p>
+  </div>
+  <div class="rule-item no">
+    <div class="rule-label">✘ Erro Comum</div>
+    <p>Não existe uma fase onde <strong style="color:var(--text)">todos recebem reforços ao mesmo tempo</strong>. Cada jogador recebe somente na sua vez.</p>
+  </div>
+  <div class="rule-item yes">
+    <div class="rule-label">✔ Correto</div>
+    <p>Você <strong style="color:var(--text)">não precisa conquistar território</strong> para ganhar reforços. O mínimo garantido é 3 exércitos por turno.</p>
+  </div>
+  <div class="rule-item tip">
+    <div class="rule-label">💡 Dica</div>
+    <p>A movimentação final é diferente de mover após conquista. Após conquistar, é <strong style="color:var(--text)">obrigatório</strong> mover exércitos. A movimentação final é opcional.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Como calcular reforços?</div>
+    <p>Divida o número de territórios por 3 (arredondado para baixo). Mínimo de 3 exércitos. Exemplo: 9 territórios = 3 exércitos. 15 territórios = 5 exércitos.</p>
+    <p style="margin-top:10px; color:var(--gold2); font-size:15px;">Bônus de continente são somados por cima (veja a aba Continentes).</p>
+  </div>
+</div>
+
+<!-- ══════════════ DADOS ══════════════ -->
+<div class="panel" id="panel-dados">
+  <div class="sec-title"><span>🎲</span> Sistema de Dados</div>
+  <div class="sec-sub">A mecânica mais importante — e que mais gera dúvidas</div>
+
+  <div class="card">
+    <div class="card-title">🗡️ Quantos dados cada um usa?</div>
+    <table class="dice-table">
+      <tr>
+        <th>Lado</th>
+        <th>Dados</th>
+        <th>Condição</th>
+      </tr>
+      <tr>
+        <td style="color:#e06060; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1px;">ATAQUE</td>
+        <td><span class="dice-val">1, 2 ou 3</span></td>
+        <td style="color:var(--text2); font-size:13px;">3 dados: precisa de 4+ exércitos<br>2 dados: 3+ exércitos<br>1 dado: 2+ exércitos</td>
+      </tr>
+      <tr>
+        <td style="color:#8080ff; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1px;">DEFESA</td>
+        <td><span class="dice-val">1 ou 2</span></td>
+        <td style="color:var(--text2); font-size:13px;">2 dados: 2+ exércitos<br>1 dado: 1 exército</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Como comparar os dados?</div>
+
+  <ul class="step-list">
+    <li class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-label">Ordenar</div>
+        <p>Cada jogador ordena seus dados do maior para o menor.</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-label">Comparar par a par</div>
+        <p>O maior do ataque vs. o maior da defesa. O segundo maior do ataque vs. o segundo maior da defesa (se ambos tiverem segundo dado).</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-label">Resolver cada comparação</div>
+        <p>Ataque <strong style="color:#e06060">maior</strong> que defesa → defensor perde 1. Defesa <strong style="color:#8080ff">maior ou igual</strong> ao ataque → atacante perde 1.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="card card-red" style="margin-top:4px;">
+    <div class="card-title">⚠️ Regra do Empate</div>
+    <p>Em caso de empate nos dados, o <strong style="color:#e06060">defensor ganha</strong>. O atacante perde 1 exército. Isso representa a vantagem da defesa no WAR.</p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Exemplo visual</div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">🗡️ Rolagem dos dados</div>
+    <div class="sim-body">
+      <div class="die-label">Atacante (3 dados)</div>
+      <div class="dice-roll" style="margin-bottom:12px;">
+        <div class="die atk">6</div>
+        <div class="die atk">4</div>
+        <div class="die atk">2</div>
+      </div>
+      <div class="die-label">Defensor (2 dados)</div>
+      <div class="dice-roll" style="margin-bottom:12px;">
+        <div class="die def">5</div>
+        <div class="die def">3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">⚖️ Resultado</div>
+    <div class="sim-body">
+      <div class="territory-row">
+        <span class="territory-name">1ª: <span style="color:#e06060">6</span> vs <span style="color:#8080ff">5</span></span>
+        <span class="badge badge-yes">Atacante vence</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">2ª: <span style="color:#e06060">4</span> vs <span style="color:#8080ff">3</span></span>
+        <span class="badge badge-yes">Atacante vence</span>
+      </div>
+      <p style="margin-top:10px; font-size:14px;">→ Defensor perde 2 exércitos. Se só tinha 2, o território é conquistado.</p>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <div class="card-title">💡 Estratégia dos dados</div>
+    <p>Sempre use o <strong style="color:#60c070">máximo de dados possível</strong> no ataque. Mais dados = mais chances de ganhar comparações. Nunca ataque com menos dados do que pode usar.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏴 Após conquistar um território</div>
+    <p>Você <strong style="color:var(--gold)">deve mover</strong> pelo menos a quantidade de dados que usou no último ataque. Se usou 3 dados, move mínimo 3 exércitos. O território não pode ficar com 0.</p>
+  </div>
+</div>
+
+<!-- ══════════════ SIMULAÇÃO ══════════════ -->
+<div class="panel" id="panel-sim">
+  <div class="sec-title"><span>⚔️</span> Simulação Completa</div>
+  <div class="sec-sub">Um turno do início ao fim — aprenda vendo na prática</div>
+
+  <div class="card card-blue" style="margin-bottom:18px;">
+    <div class="card-title">📋 Situação inicial</div>
+    <p style="margin-bottom:10px;">Você controla 3 territórios. Objetivo secreto: conquistar 18 territórios.</p>
+    <div class="territory-row">
+      <span class="territory-name">🇧🇷 Brasil</span>
+      <span class="territory-count">5</span>
+    </div>
+    <div class="territory-row">
+      <span class="territory-name">🇦🇷 Argentina</span>
+      <span class="territory-count">3</span>
+    </div>
+    <div class="territory-row">
+      <span class="territory-name">🇵🇪 Peru</span>
+      <span class="territory-count">2</span>
+    </div>
+  </div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">🟢 Fase 1 — Receber Reforços</div>
+    <div class="sim-body">
+      <p>3 territórios ÷ 3 = <strong style="color:var(--gold)">3 exércitos</strong> de reforço.</p>
+      <p>Você decide distribuir: +2 no Brasil, +1 na Argentina.</p>
+      <div class="territory-row" style="margin-top:10px;">
+        <span class="territory-name">🇧🇷 Brasil</span>
+        <span class="territory-count" style="color:#60c070; border-color:rgba(60,160,80,0.5);">7</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇦🇷 Argentina</span>
+        <span class="territory-count" style="color:#60c070; border-color:rgba(60,160,80,0.5);">4</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇵🇪 Peru</span>
+        <span class="territory-count">2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">🔴 Fase 2 — 1º Ataque (Brasil → Venezuela)</div>
+    <div class="sim-body">
+      <p style="margin-bottom:8px;">Venezuela tem <strong style="color:#e06060">2 exércitos inimigos</strong>. Você ataca do Brasil com 7 exércitos.</p>
+      <div class="die-label">Ataque — 3 dados (tem 7 exércitos)</div>
+      <div class="dice-roll">
+        <div class="die atk">6</div>
+        <div class="die atk">4</div>
+        <div class="die atk">2</div>
+      </div>
+      <div class="die-label" style="margin-top:8px;">Defesa — 2 dados</div>
+      <div class="dice-roll">
+        <div class="die def">5</div>
+        <div class="die def">3</div>
+      </div>
+      <div class="divider" style="margin:10px 0;"></div>
+      <div class="territory-row">
+        <span class="territory-name">6 vs 5</span>
+        <span class="badge badge-yes">Defensor −1</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">4 vs 3</span>
+        <span class="badge badge-yes">Defensor −1</span>
+      </div>
+      <p style="margin-top:10px; color:#60c070;">✅ Venezuela conquistada! Você move 3 exércitos para lá.</p>
+      <div class="territory-row" style="margin-top:8px;">
+        <span class="territory-name">🇧🇷 Brasil</span>
+        <span class="territory-count">4</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇻🇪 Venezuela</span>
+        <span class="territory-count" style="color:#60c070; border-color:rgba(60,160,80,0.5);">3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">🔴 Fase 2 — 2º Ataque (Venezuela → Colômbia)</div>
+    <div class="sim-body">
+      <p style="margin-bottom:8px;">Colômbia tem <strong style="color:#e06060">3 exércitos</strong>. Você ataca da Venezuela com 3 exércitos (só 2 dados — precisa deixar 1).</p>
+      <div class="die-label">Ataque — 2 dados</div>
+      <div class="dice-roll">
+        <div class="die atk">5</div>
+        <div class="die atk">1</div>
+      </div>
+      <div class="die-label" style="margin-top:8px;">Defesa — 2 dados</div>
+      <div class="dice-roll">
+        <div class="die def">6</div>
+        <div class="die def">2</div>
+      </div>
+      <div class="divider" style="margin:10px 0;"></div>
+      <div class="territory-row">
+        <span class="territory-name">5 vs 6</span>
+        <span class="badge badge-no">Atacante −1</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">1 vs 2</span>
+        <span class="badge badge-no">Atacante −1</span>
+      </div>
+      <p style="margin-top:10px; color:#e06060;">❌ Perdeu 2. Venezuela ficou com 1 — não pode mais atacar dali.</p>
+      <p style="color:var(--text2);">Você decide parar os ataques por precaução.</p>
+    </div>
+  </div>
+
+  <div class="sim-phase">
+    <div class="sim-phase-header">🔵 Fase 3 — Movimentação Final</div>
+    <div class="sim-body">
+      <p style="margin-bottom:10px;">Move 2 exércitos da Argentina para o Brasil (estão conectados).</p>
+      <div class="territory-row">
+        <span class="territory-name">🇧🇷 Brasil</span>
+        <span class="territory-count" style="color:#60c070; border-color:rgba(60,160,80,0.5);">6</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇦🇷 Argentina</span>
+        <span class="territory-count">2</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇵🇪 Peru</span>
+        <span class="territory-count">2</span>
+      </div>
+      <div class="territory-row">
+        <span class="territory-name">🇻🇪 Venezuela</span>
+        <span class="territory-count">1</span>
+      </div>
+      <p style="margin-top:12px; color:var(--gold2); font-size:15px;">✅ Turno encerrado. Agora são 4 territórios — mais próximo do objetivo!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTINENTES ══════════════ -->
+<div class="panel" id="panel-continentes">
+  <div class="sec-title"><span>🌍</span> Continentes</div>
+  <div class="sec-sub">Domine um continente inteiro e ganhe bônus de exércitos todo turno</div>
+
+  <div class="rule-item tip">
+    <div class="rule-label">📌 Como funciona o bônus</div>
+    <p>Se você controlar TODOS os territórios de um continente ao início do seu turno, recebe os exércitos bônus <strong style="color:var(--text)">adicionalmente</strong> aos seus reforços normais. Perca um único território e o bônus some.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌎</div>
+    <div class="cont-info">
+      <div class="cont-name">América do Norte</div>
+      <div class="cont-detail">9 territórios · Entradas: Groenlândia, Alaska, América Central</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">5</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌎</div>
+    <div class="cont-info">
+      <div class="cont-name">América do Sul</div>
+      <div class="cont-detail">4 territórios · Entradas: Venezuela, Peru</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">2</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌍</div>
+    <div class="cont-info">
+      <div class="cont-name">Europa</div>
+      <div class="cont-detail">7 territórios · Várias fronteiras — difícil de manter</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">5</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌍</div>
+    <div class="cont-info">
+      <div class="cont-name">África</div>
+      <div class="cont-detail">6 territórios · Várias entradas, bônus moderado</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">3</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌏</div>
+    <div class="cont-info">
+      <div class="cont-name">Ásia</div>
+      <div class="cont-detail">12 territórios · Maior bônus, mas difícil de defender</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">7</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="cont-card">
+    <div class="cont-icon">🌏</div>
+    <div class="cont-info">
+      <div class="cont-name">Oceania</div>
+      <div class="cont-detail">4 territórios · Entrada única pela Ásia</div>
+    </div>
+    <div class="cont-bonus">
+      <span class="cont-bonus-num">2</span>
+      <span class="cont-bonus-label">bônus</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Análise estratégica</div>
+
+  <div class="card card-green">
+    <div class="card-title">🛡️ Melhores para defender</div>
+    <p><strong style="color:#60c070">América do Sul</strong> e <strong style="color:#60c070">Oceania</strong> têm poucas entradas, são fáceis de proteger e ideais para garantir bônus consistente. Perfeito para início de jogo.</p>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title">⚠️ Mais difíceis de manter</div>
+    <p><strong style="color:#e06060">Ásia</strong> tem 12 territórios e múltiplas fronteiras com outros continentes. O bônus de 7 é tentador, mas exige muita força para defender. Evite no início.</p>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-title">⚖️ Custo-benefício médio</div>
+    <p><strong style="color:#70a0e0">América do Norte</strong> oferece bônus 5 com 9 territórios — um bom equilíbrio em estágios intermediários. <strong style="color:#70a0e0">África</strong> é central no mapa, o que facilita expansão em múltiplas direções.</p>
+  </div>
+</div>
+
+<!-- ══════════════ ESTRATÉGIA ══════════════ -->
+<div class="panel" id="panel-estrategia">
+  <div class="sec-title"><span>🧠</span> Estratégia</div>
+  <div class="sec-sub">Vencer no WAR é sobre leitura de momento, não força bruta</div>
+
+  <div class="tip-grid">
+    <div class="tip-card">
+      <span class="tip-icon">🐢</span>
+      <div class="tip-title">Cresça devagar</div>
+      <p>Crescer rápido demais te torna o alvo principal da mesa.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🛡️</span>
+      <div class="tip-title">Fortaleça bordas</div>
+      <p>Exércitos no interior não servem. Coloque força nas entradas.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🤫</span>
+      <div class="tip-title">Oculte objetivo</div>
+      <p>Não deixe óbvio o que você quer conquistar.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">⏱️</span>
+      <div class="tip-title">Timing certo</div>
+      <p>Atacar na hora errada pode custar o jogo. Paciência.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Quando parar de atacar?</div>
+
+  <div class="card">
+    <div class="card-title">⚖️ A regra do equilíbrio</div>
+    <p>Pare quando você estiver <strong style="color:var(--gold)">perdendo mais do que ganhando</strong>. Se conquistou 1 território mas ficou com fronteiras fracas e poucos exércitos, você se tornou um alvo fácil.</p>
+  </div>
+
+  <div class="rule-item tip">
+    <div class="rule-label">💡 Antes de cada ataque, pergunte-se</div>
+    <p>"Isso ajuda meu objetivo secreto? Ou estou atacando só porque posso?" Se não ajuda, economize sua força.</p>
+  </div>
+  <div class="rule-item tip">
+    <div class="rule-label">💡 Sinal de parar</div>
+    <p>Se seu território de ataque ficou com 1 ou 2 exércitos, você virou um alvo fácil para o próximo jogador. Pare e reforce.</p>
+  </div>
+  <div class="rule-item tip">
+    <div class="rule-label">💡 Cuidado com o "crescimento rápido"</div>
+    <p>Dominar muito território cedo faz a mesa se unir contra você — mesmo que ninguém fale abertamente.</p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Estratégias por tipo de objetivo</div>
+
+  <div class="card">
+    <div class="card-title">🗺️ Conquistar X territórios</div>
+    <p>Expanda devagar por regiões agrupadas. Evite criar fronteiras longas e dispersas. Prefira territórios fracos e adjacentes entre si.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌍 Dominar continentes</div>
+    <p>Comece pelo continente menor e com menos entradas. Fortaleça as entradas antes de expandir. Só tente o segundo continente quando o primeiro estiver bem protegido.</p>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title">💀 Eliminar um jogador específico</div>
+    <p>Não ataque de cara. Espere ele enfraquecer, use outros jogadores como pressão indireta, e ataque somente quando ele estiver vulnerável. Eliminar cedo pode te deixar exausto.</p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:17px; color:var(--text2); font-family:'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Como manter o jogo dinâmico</div>
+
+  <div class="rule-item yes">
+    <div class="rule-label">✔ Boas práticas</div>
+    <p>Faça alianças temporárias para pressionar quem está dominando. Se todos ficarem só na defesa, o jogo para. Incentive ataques estratégicos.</p>
+  </div>
+  <div class="rule-item tip">
+    <div class="rule-label">⚠️ Cuidado</div>
+    <p>Alianças no WAR nunca são permanentes. Quem te ajuda hoje pode te trair amanhã — principalmente quando o jogo se aproxima do fim.</p>
+  </div>
+
+  <div class="gold-rule">
+    <div class="gold-rule-title">Filosofia do WAR</div>
+    <div class="gold-rule-text">"Timing, paciência e leitura da mesa valem mais do que exércitos em excesso."</div>
+  </div>
+</div>
+
+<!-- ══════════════ ERROS ══════════════ -->
+<div class="panel" id="panel-erros">
+  <div class="sec-title"><span>⚠️</span> Erros Comuns</div>
+  <div class="sec-sub">Os erros que a maioria comete nas primeiras partidas</div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Todos recebem reforços ao mesmo tempo</div>
+      <p>Cada jogador recebe exércitos apenas no início do <strong style="color:var(--text)">próprio turno</strong>. Não existe fase coletiva de reforço.</p>
+    </div>
+  </div>
+
+  <div class="correct-card">
+    <div class="error-icon">✅</div>
+    <div class="error-body">
+      <div class="error-title">Correto</div>
+      <p>Receba seus reforços, distribua-os, ataque se quiser, mova uma vez e passe a vez.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Só pode atacar uma vez por turno</div>
+      <p>Você pode atacar <strong style="color:var(--text)">quantas vezes quiser</strong> no mesmo turno, de territórios diferentes, enquanto tiver exércitos suficientes.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Pode movimentar tropas várias vezes</div>
+      <p>A movimentação final é <strong style="color:var(--text)">uma única vez</strong>, no final do turno. Não pode redistribuir em múltiplas etapas.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">O objetivo é sempre eliminar todo mundo</div>
+      <p>A maioria dos objetivos secretos <strong style="color:var(--text)">não requer eliminar ninguém</strong>. Atacar todos pode ser contraproducente.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Não usar o máximo de dados no ataque</div>
+      <p>Sempre use a <strong style="color:var(--text)">maior quantidade possível de dados</strong>. Mais dados = mais chances de vitória em cada comparação.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Deixar território conquistado vazio</div>
+      <p>Após conquistar, você <strong style="color:var(--text)">deve mover</strong> pelo menos tantos exércitos quanto dados usou. Território nunca fica com zero.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Mover por territórios inimigos</div>
+      <p>A movimentação final só pode passar por uma <strong style="color:var(--text)">cadeia contínua de territórios seus</strong>. Inimigos bloqueiam o caminho.</p>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-icon">❌</div>
+    <div class="error-body">
+      <div class="error-title">Empate favorece o atacante</div>
+      <p>Empate nos dados sempre favorece o <strong style="color:var(--text)">defensor</strong>. O atacante perde 1 exército em qualquer empate.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="gold-rule">
+    <div class="gold-rule-title">Resumo rápido do turno</div>
+    <div class="gold-rule-text">Receber → (Cartas) → Atacar → Mover → Passar</div>
+  </div>
+</div>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<div class="panel" id="panel-faq">
+  <div class="sec-title"><span>❓</span> Dúvidas Frequentes</div>
+  <div class="sec-sub">As perguntas que mais aparecem nas partidas</div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Posso atacar de vários territórios no mesmo turno?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Sim! Você pode atacar de qualquer território seu que tenha 2 ou mais exércitos, quantas vezes quiser, em qualquer ordem durante o seu turno. Não existe limite de ataques por turno.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">O que acontece se eu eliminar um jogador?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Você fica com todas as cartas que o jogador eliminado tinha. Mas atenção: você só pode usar (trocar) essas cartas na sua próxima vez de jogar. Se acumular 5 ou mais cartas, a troca é obrigatória no seu turno.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Posso atacar se só tenho 2 exércitos no território?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Sim! Com 2 exércitos você pode atacar usando apenas 1 dado, deixando 1 exército para trás. É o mínimo para atacar. Mas cuidado: 1 dado dá menos chances de vitória.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Preciso conquistar território para receber reforços?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Não! Você recebe exércitos no início de todo turno independentemente de ter conquistado algo. O número é baseado na quantidade de territórios que você controla (mínimo de 3 exércitos).</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Posso mover tropas por território inimigo?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Não. A movimentação final só pode acontecer por uma cadeia contínua de territórios que são TODOS seus. Um único território inimigo no caminho bloqueia a movimentação.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Se meu objetivo é eliminar alguém que já foi eliminado?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Nesse caso, seu objetivo muda automaticamente: você precisa conquistar 24 territórios para vencer. É a regra de segurança para esse tipo de missão.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Posso revelar meu objetivo secreto?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">As regras oficiais não proíbem, mas estrategicamente é uma péssima ideia. Se os outros souberem seu objetivo, vão bloquear ativamente sua conquista. Mantenha em segredo até o fim.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Quando devo trocar cartas?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Você pode trocar quando tiver 3 cartas de um mesmo tipo (todos soldados, todos canhões, todos cavaleiros) ou uma de cada. É opcional com 3–4 cartas, obrigatório com 5 ou mais. Faça ANTES de colocar os reforços no tabuleiro.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">Posso atacar logo depois da movimentação final?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Não. A movimentação final é o último passo do turno. Após mover, sua vez acaba e passa para o próximo jogador. Planeje bem antes de mover.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <div class="faq-q-text">O jogo tem limite de tempo ou rodadas?</div>
+      <div class="faq-arrow">▼</div>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">Não nas regras oficiais. O jogo termina quando alguém cumpre seu objetivo secreto. Para partidas mais rápidas, o grupo pode combinar um limite de tempo por turno — isso acelera e evita que o jogo fique estático.</div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>WAR</span> · Manual Interativo · Baseado nas regras da Grow<br>
+  <span style="color:var(--text3); letter-spacing:1px; font-size:9px;">Conquiste. Domine. Vença.</span><br>
+  <span style="color:var(--text3); letter-spacing:1px; font-size:9px; opacity:0.5;">criado por Tailane S.</span>
+</div>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
